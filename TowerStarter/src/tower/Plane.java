@@ -20,12 +20,14 @@ public class Plane extends Thread {
     @Override public void run() {
         airport.radar().appeared(this);
         airport.enterHolding(this);
-        while (true) {
+        while(!Thread.currentThread().isInterrupted()) {
             try {
                 airport.runways().acquire();            // circle until a runway permit is free
-                break;
             } catch (InterruptedException e) {
-                // keep circling
+                airport.leaveHolding(this);
+                airport.diverted();
+                airport.radar().gone(this);
+                return;
             }
         }
         airport.leaveHolding(this);

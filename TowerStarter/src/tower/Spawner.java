@@ -16,11 +16,11 @@ public class Spawner extends Thread {
     @Override public void run() {
         List<String> waypoints = new ArrayList<>();          // one notepad, reused for every plan
         int n = 100;
-        while (true) {
+        while (!Thread.currentThread().isInterrupted()) {
             try {
                 Thread.sleep(50 + rnd.nextInt(70));
             } catch (InterruptedException e) {
-                // somebody called the tower; keep working
+                break;
             }
             {
                 String callsign = AIRLINES[rnd.nextInt(AIRLINES.length)] + (n++);
