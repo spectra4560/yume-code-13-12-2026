@@ -17,7 +17,7 @@ public class FuelDepot {
         pumped += liters;
     }
 
-    public void restock(int liters) {
+    public synchronized void restock(int liters) {
         synchronized (truckLock) {
             int s = stock;
             Airport.pause(25);                       // the truck is slow too
