@@ -11,10 +11,18 @@ public class Semaphore {
     public Semaphore(int permits) { this.permits = permits; }
 
     public synchronized void acquire() throws InterruptedException {
-        // TODO (stage 3)
+        while(permits <= 0){
+            try {
+                wait();
+            }catch (InterruptedException e){
+                e.printStackTrace();
+            }
+        }
+        permits--;
     }
 
     public synchronized void release() {
-        // TODO (stage 3)
+        permits++;
+        notifyAll();
     }
 }
