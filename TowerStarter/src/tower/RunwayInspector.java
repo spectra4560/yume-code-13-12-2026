@@ -15,7 +15,10 @@ public class RunwayInspector extends Thread {
     public RunwayInspector(Airport airport) { super("inspector"); this.airport = airport; setDaemon(true); }
 
     /** Called by a plane that left runway r. */
-    public synchronized void inspect(int r) { toInspect.addLast(r); notifyAll(); }
+    public synchronized void inspect(int r) {
+        toInspect.addLast(r);
+        notifyAll();
+    }
 
     private synchronized int next() throws InterruptedException {
         while (toInspect.isEmpty()) wait();

@@ -13,10 +13,11 @@ public class Taxiways {
         Taxiway first = route.get(0), second = route.get(1);
         synchronized (first) {
             Airport.pause(10);                                    // radio check with the ground controller
-            Airport.pause(SEGMENT_MILLIS);                        // first segment of the route
-            synchronized (second) {
-                Airport.pause(SEGMENT_MILLIS);                    // second segment of the route
-            }
+            Airport.pause(SEGMENT_MILLIS);
         }
+         synchronized (second) {
+            Airport.pause(SEGMENT_MILLIS);                    // second segment of the route
+         }
+
     }
 }
