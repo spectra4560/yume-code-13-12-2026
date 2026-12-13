@@ -10,7 +10,7 @@ public class Radar {
     public void appeared(Plane p) { tracks.put(p.plan().callsign(), p); }
 
     public void gone(Plane p) {
-        // the plane is no longer our problem
+        tracks.remove(p.plan().callsign());
     }
 
     public int trackCount() { return tracks.size(); }
