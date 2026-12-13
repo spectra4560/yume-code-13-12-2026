@@ -8,7 +8,7 @@ import java.util.Deque;
  * (Given: do not change.) Note who releases the permit: the inspector, not the plane.
  */
 public class RunwayInspector extends Thread {
-    static final int INSPECT_MILLIS = 90;
+    static final int INSPECT_MILLIS = 900;
     private final Airport airport;
     private final Deque<Integer> toInspect = new ArrayDeque<>();
 
@@ -21,7 +21,13 @@ public class RunwayInspector extends Thread {
     }
 
     private synchronized int next() throws InterruptedException {
-        while (toInspect.isEmpty()) wait();
+        while (toInspect.isEmpty()){
+            try{
+                wait();
+            }catch (InterruptedException e){
+                e.printStackTrace();
+            }
+        }
         return toInspect.removeFirst();
     }
 

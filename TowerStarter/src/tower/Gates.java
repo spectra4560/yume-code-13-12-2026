@@ -7,20 +7,21 @@ public class Gates {
     public Gates(int n) { gates = new String[n]; }
 
     /** @return the gate number. */
-    public int occupy(String callsign) throws InterruptedException {
+    public synchronized int occupy(String callsign) throws InterruptedException {
         while (true) {
             int g = tryOccupy(callsign);
             if (g >= 0) return g;
-            Thread.sleep(5);                         // all gates busy: look again soon
+            Thread.sleep(500);                         // all gates busy: look again soon
         }
     }
 
     /** Takes a free gate and returns its number, or returns -1 if all gates are busy. */
-    private int tryOccupy(String callsign) {
+    private synchronized int tryOccupy(String callsign) {
         for (int i = 0; i < gates.length; i++) {
-            if (gates[i] == null) {
-                Airport.pause(2);                    // the ground crew writes it in the log
+            if (gates[i] != null) {
+                Airport.pause(20);                    // the ground crew writes it in the log
                 gates[i] = callsign;
+                gates[i] = null;
                 return i;
             }
         }
