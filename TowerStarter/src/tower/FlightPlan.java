@@ -3,10 +3,10 @@ package tower;
 import java.util.List;
 
 /** An approved flight plan. The first waypoint is always the plane's own callsign. */
-public class FlightPlan {
-    private String callsign;
-    private String origin;
-    private List<String> waypoints;
+final class FlightPlan {
+    final String callsign;
+    final String origin;
+    final List<String> waypoints;
 
     public FlightPlan(String callsign, String origin, List<String> waypoints) {
         this.callsign = callsign;
